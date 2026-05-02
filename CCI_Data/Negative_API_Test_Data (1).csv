@@ -1,0 +1,42 @@
+deviceType,brand,deviceModel,color,storage,condition,stock,price,exp_devicetype,exp_brand,exp_model,exp_color,exp_storage,exp_condition,exp_stock,exp_price,expected_result,expected_behaviour,test_scenario
+,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Fail,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Error,Invalid deviceType
+Laptop,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Fail,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceType
+12345,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Fail,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceType
+null,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Fail,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceType
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Fail,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceType
+Phone,Samsung,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Fail,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid brand
+Phone,Banana,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Fail,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid brand
+Phone,,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Fail,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Error,Invalid brand
+Phone,None,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Fail,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid brand
+Phone,!!!@#,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Fail,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid brand
+Phone,Apple,iPhone 4,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceModel
+Phone,Apple,' OR 1=1 --,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceModel
+Phone,Apple,<script>,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid deviceModel
+Phone,Apple,iPhone 12,Neon Purple,555,New,Not in Stock,1299,Pass,Pass,Fail,Fail,Fail,Pass,Pass,Pass,Fail,Pass,Invalid color
+Phone,Apple,iPhone 12,Transparent,555,New,Not in Stock,1299,Pass,Pass,Fail,Fail,Fail,Pass,Pass,Pass,Fail,Pass,Invalid color
+Phone,Apple,iPhone 12,0,555,New,Not in Stock,1299,Pass,Pass,Fail,Fail,Fail,Pass,Pass,Pass,Fail,Pass,Invalid color
+Phone,Apple,iPhone 12,None,555,New,Not in Stock,1299,Pass,Pass,Fail,Fail,Fail,Pass,Pass,Pass,Fail,Pass,Invalid color
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid storage
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid storage
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid storage
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Pass,Fail,Pass,Invalid storage
+Phone,Apple,iPhone 12,Graphite,555,Used,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Fail,Pass,Pass,Fail,Pass,Invalid condition
+Phone,Apple,iPhone 12,Graphite,555,Broken,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Fail,Pass,Pass,Fail,Pass,Invalid condition
+Phone,Apple,iPhone 12,Graphite,555,null,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Fail,Pass,Pass,Fail,Pass,Invalid condition
+Phone,Apple,iPhone 12,Graphite,555,1,Not in Stock,1299,Pass,Pass,Fail,Pass,Fail,Fail,Pass,Pass,Fail,Pass,Invalid condition
+Phone,Apple,iPhone 12,Graphite,555,New,In Stock,1299,Pass,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Invalid stock
+Phone,Apple,iPhone 12,Graphite,555,New,100,1299,Pass,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Invalid stock
+Phone,Apple,iPhone 12,Graphite,555,New,Available,1299,Pass,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Invalid stock
+Phone,Apple,iPhone 12,Graphite,555,New,,1299,Pass,Pass,Fail,Pass,Fail,Pass,Fail,Pass,Fail,Error,Invalid stock
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,-1,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Fail,Fail,Pass,Invalid price
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,0,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Fail,Fail,Pass,Invalid price
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,free,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Fail,Fail,Pass,Invalid price
+Phone,Apple,iPhone 12,Graphite,555,New,Not in Stock,1E+12,Pass,Pass,Fail,Pass,Fail,Pass,Pass,Fail,Fail,Pass,Invalid price
+Phone,Apple,iPhone 12 Pro Max,Graphite,555,New,Not in Stock,1299,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Graphite,555,New,Not in Stock,1400,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Silver,555,New,Not in Stock,1299,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Silver,555,New,Not in Stock,1400,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Gold,555,New,Not in Stock,1299,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Gold,555,New,Not in Stock,1400,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Pacific Blue,555,New,Not in Stock,1299,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,
+Phone,Apple,iPhone 12 Pro Max,Pacific Blue,555,New,Not in Stock,1400,Pass,Pass,Pass,Pass,Fail,Pass,Pass,Pass,Fail,Pass,

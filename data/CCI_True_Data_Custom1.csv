@@ -1,0 +1,10 @@
+﻿ID,color,deviceType,brand,deviceModel,StatusCode,condition,storage,price,Rateplanid,Statusid,stock
+368,Red,Phone,Consumer Cellular,Verve Snapper,2,New,8192,40,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+368,Red,Phone,Consumer Cellular,Verve Snapper,2,CarrierReturned,8192,40,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+368,Red,Phone,Consumer Cellular,Verve Snapper,2,New,8192,49,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+368,Red,Phone,Consumer Cellular,Verve Snapper,2,CarrierReturned,8192,49,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+368,Red,Phone,Consumer Cellular,Verve Snapper,2,New,8192,79,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+368,Red,Phone,Consumer Cellular,Verve Snapper,2,CarrierReturned,8192,79,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+369,Black,Phone,Consumer Cellular,Verve Snapper,2,New,8192,40,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+369,Black,Phone,Consumer Cellular,Verve Snapper,2,CarrierReturned,8192,40,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock
+369,Black,Phone,Consumer Cellular,Verve Snapper,2,New,8192,49,4E5ED25A-27AA-4F9A-3B88-08DE8255BC7E,5,In stock

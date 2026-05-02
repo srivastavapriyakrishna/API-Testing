@@ -1,0 +1,18 @@
+{
+  "name": "cci",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:login": "npx playwright test CCI-UI-Automation/tests/Login-Page.spec.js --headed",
+    "test:chrome": "npx playwright test CCI-UI-Automation/tests/Login-Page.spec.js --project=chromium --headed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1"
+  }
+}

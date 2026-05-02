@@ -1,0 +1,1453 @@
+﻿Test Case ID,Scenario Name,Precondition,Test Data,Expected Result,Request,Response,
+TC_01,Only Primary Line (Baseline),User has valid rate plan,"Request & Response Rate Plan Details:
+
+Rate Plan Name: NoAddtionalline
+Text Component: Unlimited text
+Data Component: 1GB
+
+Plan:-No Additional line
+
+","Charges calculated successfully, no flags","{
+  ""catalogPlanId"": ""dce95d2c-2145-4003-f7e9-08de8bcce45d"",
+""dataThresholdOption"": ""Upgrade"", 
+""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 11
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 300,
+    ""textsUsed"": 500,
+    ""dataMbsUsed"": 1024
+  }
+}","{
+  ""resultingCatalogPlanId"": ""dce95d2c-2145-4003-f7e9-08de8bcce45d"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 0.3548387096774194,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 1024,
+    ""includedMbsUsage"": 363,
+    ""chargeAmount"": 0.35
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 500,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 0.35
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 300,
+    ""includedMinutesUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [],
+  ""usageCharges"": []
+}",
+TC_02,Supported Additional Lines Only,Rate plan supports additional lines,"Plan Name:
+Supported Additional Lines Only
+Data-3gb
+text-unlimited
+voice-unlimited
+
+Plan: supports 2 lines","All lines processed, flag = false","{
+  ""catalogPlanId"": ""8CD709CB-BCCD-4BB2-2808-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 10
+    },
+    {
+      ""lineCorrelationKey"": ""firstAdditionalLine"",
+      ""daysActiveInCalculationPeriod"": 10
+    },
+    {
+      ""lineCorrelationKey"": ""secondAdditionalLine"",
+      ""daysActiveInCalculationPeriod"": 5
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 200,
+    ""textsUsed"": 180,
+    ""dataMbsUsed"": 5486
+  }
+}","{
+  ""resultingCatalogPlanId"": ""8cd709cb-bccd-4bb2-2808-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 0.3225806451612903,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 5486,
+    ""includedMbsUsage"": 991,
+    ""chargeAmount"": 1.06
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 180,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 1.06
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 200,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 1.06
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""firstAdditionalLine"",
+      ""lineProrationFactor"": 0.3225806451612903,
+      ""amount"": 0.65,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""secondAdditionalLine"",
+      ""lineProrationFactor"": 0.16129032258064516,
+      ""amount"": 0.32,
+      ""isUnsupportedLinePosition"": false
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_03,Unsupported Additional Lines Present,Rate plan has limit,"Plan-upgradepath 
+Data-30MB
+Text-Unlimited
+Plan unsupports 3 line,
+
+upgrade plan-NoAddtionalline
+Data-1GB
+Text-Unlimited 
+ ","API success, unsupported lines flagged true","{
+  ""catalogPlanId"": ""3EA48A47-2EF7-41FF-70E1-08DE8AF1FBDB"",
+  ""dataThresholdOption"": ""Upgrade"", 
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 14
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 10
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 11
+    },
+ {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 12
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 2800,
+    ""textsUsed"": 78,
+    ""dataMbsUsed"": 1024
+  }
+}","{
+  ""resultingCatalogPlanId"": ""dce95d2c-2145-4003-f7e9-08de8bcce45d"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 0.45161290322580644,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 1024,
+    ""includedMbsUsage"": 462,
+    ""chargeAmount"": 0.45
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 78,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 0.45
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 2800,
+    ""includedMinutesUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 0.3870967741935484,
+      ""amount"": 0.77,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 0.3548387096774194,
+      ""amount"": 0.71,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 0.3225806451612903,
+      ""amount"": 0.65,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_04,Unsupported Additional Lines Present,Rate plan has limit,"Plan-Unsupported Additional Lines Present 
+Text-Unlimited	
+Voice-Unlimited
+
+Plan supports 2, send 4 lines","API success, unsupported lines flagged true","{
+  ""catalogPlanId"": ""4F387F27-3492-4953-2809-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"", 
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 14
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 10
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 11
+    },
+ {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 12
+    },
+ {
+      ""lineCorrelationKey"": ""4line"",
+      ""daysActiveInCalculationPeriod"": 13
+    },
+ {
+      ""lineCorrelationKey"": ""5line"",
+      ""daysActiveInCalculationPeriod"": 14
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 2800,
+    ""textsUsed"": 7800,
+    ""dataMbsUsed"": 10240
+  }
+}","{
+  ""resultingCatalogPlanId"": ""4f387f27-3492-4953-2809-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 0.45161290322580644,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 10240,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 4.97
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 7800,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 4.97
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 2800,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 4.97
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""5line"",
+      ""lineProrationFactor"": 0.45161290322580644,
+      ""amount"": 9.44,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""4line"",
+      ""lineProrationFactor"": 0.41935483870967744,
+      ""amount"": 9.79,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 0.3870967741935484,
+      ""amount"": 9.04,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 0.3548387096774194,
+      ""amount"": 8.29,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 0.3225806451612903,
+      ""amount"": 7.54,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_05,Group 1 Logic,No add-on charges defined,Plan: $40 only,Unsupported lines charged $40,"{
+  ""catalogPlanId"": ""06737574-4D84-4AD8-280A-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"", 
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 14
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 2800,
+    ""textsUsed"": 7800,
+    ""dataMbsUsed"": 10240
+  }
+}","{
+  ""resultingCatalogPlanId"": ""06737574-4d84-4ad8-280a-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 0.45161290322580644,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 10240,
+    ""includedMbsUsage"": 9249,
+    ""chargeAmount"": 10.48
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 7800,
+    ""includedTextUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 2800,
+    ""includedMinutesUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [],
+  ""usageCharges"": []
+}",
+TC_06,Group 3 Logic (Non-Zero Charges),Plan has add-on pricing,"Plan name-Group 3 Logic (Non-Zero Charges)
+Data-Unlimited
+Text-Unlimited	
+Voice-Unlimited
+
+Line.	Charge
+1st	$12
+2nd	$10
+3rd	$8
+4th	$6",Unsupported lines charged = 6,"{
+  ""catalogPlanId"": ""F227F8C7-0390-482E-280B-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""4line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""5line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 1000,
+    ""textsUsed"": 1000,
+    ""dataMbsUsed"": 20480
+  }
+}","{
+  ""resultingCatalogPlanId"": ""f227f8c7-0390-482e-280b-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 20480,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 15
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 1000,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 10
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 1000,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 10
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 12,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 10,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 8,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""4line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 6,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""5line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 6,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_07,Each line charged full $40,NO Plan has add-on pricing,"Plan name-Each line charged full $40
+Data-Unlimited
+
+",,"{
+  ""catalogPlanId"": ""F83BFED1-D028-4D38-280C-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 0,
+    ""textsUsed"": 0,
+    ""dataMbsUsed"": 1024
+  }
+}","{
+  ""resultingCatalogPlanId"": ""f83bfed1-d028-4d38-280c-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 1024,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 40
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 0,
+    ""includedTextUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 0,
+    ""includedMinutesUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 40,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 40,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 40,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_08,Proration factor >1 when active days exceed billing period,"Plan created with $40 base charge (Data component)
+2. No add-on charges defined","Plan name-Each line charged full $40
+Data-Unlimited
+
+","1. System should validate that daysActiveInCalculationPeriod ≤ daysInCalculationPeriod or cap proration factor at 1
+","{
+  ""catalogPlanId"": ""F83BFED1-D028-4D38-280C-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 15,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 0,
+    ""textsUsed"": 0,
+    ""dataMbsUsed"": 1024
+  }
+}","{
+  ""resultingCatalogPlanId"": ""f83bfed1-d028-4d38-280c-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 2.066666666666667,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 1024,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 82.67
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 0,
+    ""includedTextUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 0,
+    ""includedMinutesUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 2.066666666666667,
+      ""amount"": 82.67,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 2.066666666666667,
+      ""amount"": 82.67,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 2.066666666666667,
+      ""amount"": 82.67,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_09,Partial month proration for additional lines,"$40 base (data unlimited), no add-ons (Group 1)","Plan Name-Partial month proration for additional lines
+Data unlimited
+2 additional line",,"{
+  ""catalogPlanId"": ""73EE428B-B1BA-43A5-280D-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 15
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 15
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 0,
+    ""textsUsed"": 0,
+    ""dataMbsUsed"": 1024
+  }
+}","{
+  ""resultingCatalogPlanId"": ""73ee428b-b1ba-43a5-280d-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 1024,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 40
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 0,
+    ""includedTextUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 0,
+    ""includedMinutesUsage"": 0,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 0.4838709677419355,
+      ""amount"": 7.26,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 0.4838709677419355,
+      ""amount"": 7.26,
+      ""isUnsupportedLinePosition"": false
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_10,Group 3 with Zero Charges,Plan includes zero charges,66 + 0 + 0,Unsupported lines charged = 0,"{
+  ""catalogPlanId"": ""B66A9450-ECDE-4E45-280E-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 100,
+    ""textsUsed"": 200,
+    ""dataMbsUsed"": 2048
+  }
+}","{
+  ""resultingCatalogPlanId"": ""b66a9450-ecde-4e45-280e-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 2048,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 66
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 200,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 100,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_11,Plan with zero charges for additional lines (within 3 lines),"1. Plan configured with: Data = $66, Text = $0, Voice = $0
+2. Plan allows 3 additional lines
+3. Additional line charge = $0
+4. API accessible","Plan- zero charges for some components
+Data-Unlimited-	$66.00
+Text-Unlimited-	$0.00
+Voice-Unlimited	-$0.00
+
+3 Additional line with $0","1. Primary line charge = $66
+2. Text & Voice charges = $0
+3. All additional lines (1line, 2line, 3line):
+  • amount = 0
+  • isUnsupportedLinePosition = false
+4. API should return success response
+5. Total charge = $66 only","{
+  ""catalogPlanId"": ""B66A9450-ECDE-4E45-280E-08DE8C31C06F"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 500,
+    ""textsUsed"": 1000,
+    ""dataMbsUsed"": 10240
+  }
+}","{
+  ""resultingCatalogPlanId"": ""b66a9450-ecde-4e45-280e-08de8c31c06f"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 10240,
+    ""includedMbsUsage"": null,
+    ""chargeAmount"": 66
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 1000,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 500,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_12,All components and additional lines have zero charges,"1. Plan configured with:
+• Data = $0
+• Text = $0
+• Voice = $0
+2. Plan allows 2 additional lines
+3. Additional line charge = $0
+4. API accessible","Plan Name-All Zero Charges Scenario
+Data-12GB-$0
+voice-$0
+text=$0
+
+Additional line 2 with $0","1. Data charge = 0
+2. Text charge = 0
+3. Voice charge = 0
+4. Additional lines charges = 0
+5. isUnsupportedLinePosition = false for 2 lines
+6.1 isunsupportedLinePosition=True
+6. Total charge = 0
+7. API should return success response","{
+  ""catalogPlanId"": ""3EA2E2F3-120F-4639-0E14-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 500,
+    ""textsUsed"": 1000,
+    ""dataMbsUsed"": 10240
+  }
+}","{
+  ""resultingCatalogPlanId"": ""3ea2e2f3-120f-4639-0e14-08de8d3a0983"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 10240,
+    ""includedMbsUsage"": 12288,
+    ""chargeAmount"": 0
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 1000,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 0
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 500,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 0
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 0,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_13,"Invaild Input daysInCalculationPeriod"": -31",,"daysInCalculationPeriod"": -31","  ""message"": ""Days in calculation period must cover at least one day"",
+","{
+  ""catalogPlanId"": ""3EA2E2F3-120F-4639-0E14-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": -31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 500,
+    ""textsUsed"": 1000,
+    ""dataMbsUsed"": 10240
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Days in calculation period must cover at least one day"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDIzODQy""
+}",
+TC_14,Multi-Level Upgrade Path A→B→C,"User is on Plan A. Upgrade paths exist: A→B, B→C",,Plan upgraded from A → B->C. Charges calculated correctly. Additional line charged according to Plan C. No unsupported line errors.,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""resultingCatalogPlanId"": ""e414a7a8-a5aa-4ed9-0e15-08de8d3a0983"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 900000,
+    ""includedMbsUsage"": 30720,
+    ""chargeAmount"": 20.2
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 9000,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 20.2
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 5000,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 20.2
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 30,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 30,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 30,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""4line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 30,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_15,"If the attribute ""catalogPlanId"" is blank in the request.",,,,"{
+  ""catalogPlanId"": """",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Catalog Plan Id cannot be empty"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxMjM4""
+}",
+TC_16,"If the attribute ""catalogPlanId"" is null in the request.",,,,"{
+  ""catalogPlanId"": null,
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Catalog Plan Id cannot be empty"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxMzE0""
+}",
+TC_17,"If the attribute ""catalogPlanId"" is not there in the request.",,,,"{
+
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Catalog Plan Id cannot be empty"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxMzUw""
+}",
+TC_18,"If the attributes ""daysInCalculation"" value is 0 in the request.",,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 0,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Days in calculation period must cover at least one day"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxNDI2""
+}",
+TC_19,"If the attributes ""daysInCalculation"" value is null in the request.",,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": null,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Days in calculation period must cover at least one day"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxNTE0""
+}",
+TC_20,"If the attributes ""daysInCalculation"" is not there in the request.",,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Days in calculation period must cover at least one day"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxNjA2""
+}",
+TC_21,If the lines array is not there in the request.,,,,"{
+    ""catalogPlanId"": ""eed71302-9c55-4fbf-bb86-17f84c1739b6"",
+    ""dataThresholdOption"": ""Upgrade"",
+    ""daysInCalculationPeriod"": 30,
+    ""lines"": [],
+    ""usage"": {
+        ""minutesUsed"": 200,
+        ""textsUsed"": 78,
+        ""dataMbsUsed"": 20000
+    }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Lines cannot be empty, at least one line should be present."",
+  ""logId"": ""c2V3LTA3MDcyMDIzMTkzMDM5""
+}",
+TC_22,Usage Details attributes cannot be null,,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": null,
+    ""textsUsed"": null,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Usage details cannot be null"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxODEx""
+}",
+TC_23,If the Usage Detail attributes is not there,,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ]
+ 
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Usage details cannot be null"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxODU2""
+}",
+TC_24,"If the attributes ""daysActiveInCalculationPeriod"" is having 0 value.",,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 0
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Line Service days must cover at least one day.  # days covered : 0"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMxOTQy""
+}",
+TC_25,"If the attributes ""daysActiveInCalculationPeriod"" is having 0 value.",,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Upgrade"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 0
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 0
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 0
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 0
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""Line Service days must cover at least one day.  # days covered : 0"",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDMyMDA4""
+}",
+TC_26,Validate data throttling with multiple lines and unsupported additional lines,,,,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Throttle"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 31
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""resultingCatalogPlanId"": ""6f2fc755-35a7-4874-0e17-08de8d3a0983"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 900000,
+    ""includedMbsUsage"": 1024,
+    ""chargeAmount"": 20.2
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 9000,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 20.2
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 5000,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 20.2
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 10,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 10,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 1,
+      ""amount"": 10,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_27,Mixed Supported & Unsupported Lines with Partial Month,Plan supports 2 lines; 4 lines sent with partial active days,"Primary 31 days, 1st add 15 days, 2nd add 10 days, 3rd & 4th unsupported 5 days each",Supported lines prorated; unsupported lines flagged true; charges calculated correctly,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Throttle"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 10
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 15
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 5
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": 5000,
+    ""textsUsed"": 9000,
+    ""dataMbsUsed"": 900000
+  }
+}","{
+  ""resultingCatalogPlanId"": ""6f2fc755-35a7-4874-0e17-08de8d3a0983"",
+  ""primaryLineCorrelationKey"": ""primary"",
+  ""primaryProrationFactor"": 1,
+  ""dataComponentCharge"": {
+    ""actualMbsUsage"": 900000,
+    ""includedMbsUsage"": 1024,
+    ""chargeAmount"": 20.2
+  },
+  ""textComponentCharge"": {
+    ""actualTextUsage"": 9000,
+    ""includedTextUsage"": null,
+    ""chargeAmount"": 20.2
+  },
+  ""voiceComponentCharge"": {
+    ""actualMinutesUsage"": 5000,
+    ""includedMinutesUsage"": null,
+    ""chargeAmount"": 20.2
+  },
+  ""additionalLineCharges"": [
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""lineProrationFactor"": 0.4838709677419355,
+      ""amount"": 4.84,
+      ""isUnsupportedLinePosition"": false
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""lineProrationFactor"": 0.3225806451612903,
+      ""amount"": 3.23,
+      ""isUnsupportedLinePosition"": true
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""lineProrationFactor"": 0.16129032258064516,
+      ""amount"": 1.61,
+      ""isUnsupportedLinePosition"": true
+    }
+  ],
+  ""usageCharges"": []
+}",
+TC_28,,API receives negative values for usage,"minutesUsed=-100, textsUsed=-50, dataMbsUsed=-500",API rejects request; returns InvalidInput error,"{
+  ""catalogPlanId"": ""6F2FC755-35A7-4874-0E17-08DE8D3A0983"",
+  ""dataThresholdOption"": ""Throttle"",
+  ""daysInCalculationPeriod"": 31,
+  ""lines"": [
+    {
+      ""lineCorrelationKey"": ""primary"",
+      ""daysActiveInCalculationPeriod"": 31
+    },
+    {
+      ""lineCorrelationKey"": ""1line"",
+      ""daysActiveInCalculationPeriod"": 15
+    },
+    {
+      ""lineCorrelationKey"": ""2line"",
+      ""daysActiveInCalculationPeriod"": 10
+    },
+    {
+      ""lineCorrelationKey"": ""3line"",
+      ""daysActiveInCalculationPeriod"": 5
+    }
+  ],
+  ""usage"": {
+    ""minutesUsed"": -5000,
+    ""textsUsed"": -9000,
+    ""dataMbsUsed"": -900000
+  }
+}","{
+  ""code"": ""InvalidInput"",
+  ""message"": ""The field TextsUsed must be between 0 and 1.7976931348623157E+308."",
+  ""logId"": ""c2V3LTI5MDMyMDI2MDM0NDI5""
+}",What is the test scenario here?
+TC_29,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,
+,,,,,,,

@@ -1,0 +1,2 @@
+﻿catalogPlanId,customerSignupDate,customerBirthDate,customerAffiliation,deviceType,brand,price,color,storage,condition,deviceModel,stock,exp_devicetype,exp_brand,exp_model,exp_color,exp_storage,exp_condition,exp_stock,exp_price,expected_result,expected_behaviour,exp_affiliation,exp_signup_date,exp_num_lines
+E64749B2-2C8D-476F-C911-08DE832129B4,2026-10-14T10:00:00.000Z,1974-01-10T10:00:00.000Z, ,Other,Consumer Cellular,10,Black,8192,NEW,Speakeasy Flip,In Stock,Fail,Fail,Fail,Fail,Fail,Pass,Pass,Fail,Fail,Fail,Fail,Fail,Pass

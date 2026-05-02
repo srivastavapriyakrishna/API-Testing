@@ -1,0 +1,17 @@
+brand,model,storage,condition,expected_result
+Apple,iPhone 12 Pro Max,512GB,New,Pass
+Apple,iPhone 12 Pro Max,512GB,Used,Fail
+Apple,iPhone 12 Pro Max,128GB,New,Fail
+Apple,iPhone 12 Pro Max,128GB,Used,Fail
+Apple,Other,512GB,New,Fail
+Apple,Other,512GB,Used,Fail
+Apple,Other,128GB,New,Fail
+Apple,Other,128GB,Used,Fail
+Samsung,iPhone 12 Pro Max,512GB,New,Fail
+Samsung,iPhone 12 Pro Max,512GB,Used,Fail
+Samsung,iPhone 12 Pro Max,128GB,New,Fail
+Samsung,iPhone 12 Pro Max,128GB,Used,Fail
+Samsung,Other,512GB,New,Fail
+Samsung,Other,512GB,Used,Fail
+Samsung,Other,128GB,New,Fail
+Samsung,Other,128GB,Used,Fail
